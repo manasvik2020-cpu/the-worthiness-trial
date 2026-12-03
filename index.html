@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17354A" />
+  <title>The Worthiness Trial</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="page-noise" aria-hidden="true"></div>
+  <button id="audio-toggle" class="audio-toggle" type="button" aria-label="Mute audio" title="Mute or unmute audio">♫ <span id="audio-label">SOUND ON</span></button>
+
+  <main id="app">
+    <section id="home-screen" class="screen active home-screen">
+      <div class="home-backdrop" aria-hidden="true"></div>
+      <div class="home-content">
+        <p class="eyebrow">A TRIAL OF KNOWLEDGE & WORTHINESS</p>
+        <h1 class="game-title">THE<br><span>WORTHINESS</span><br>TRIAL</h1>
+        <p class="tagline">Twenty questions. One hammer. Are you worthy?</p>
+        <div class="hammer-mark" aria-hidden="true"><img src="assets/images/mjolnir.png" alt="" class="home-mjolnir"><img src="assets/images/stormbreaker.png" alt="" class="home-stormbreaker"></div>
+        <button class="pixel-button primary-button" id="home-start" type="button">BEGIN TRIAL <span>▶</span></button>
+        <p class="microcopy">CHOOSE YOUR DIFFICULTY. PROVE YOUR WORTH.</p>
+      </div>
+      <div class="home-footer"><span>THE NINE REALMS AWAIT</span><span>EST. IN ASGARD</span></div>
+    </section>
+
+    <section id="setup-screen" class="screen setup-screen">
+      <div class="panel setup-panel">
+        <p class="eyebrow">PREPARE YOURSELF</p>
+        <h2>ENTER THE TRIAL</h2>
+        <label class="field-label" for="username">YOUR NAME, WARRIOR</label>
+        <input id="username" class="pixel-input" type="text" maxlength="18" placeholder="Enter username" autocomplete="nickname" />
+        <p class="input-hint">Up to 18 characters. Make it legendary.</p>
+        <p class="field-label difficulty-heading">SELECT YOUR CHALLENGE</p>
+        <div id="difficulty-options" class="difficulty-options" role="group" aria-label="Select difficulty">
+          <button class="difficulty-card selected" data-difficulty="beginner" type="button"><span class="difficulty-icon">◆</span><strong>BEGINNER</strong><small>15 SECONDS / QUESTION</small><span class="difficulty-desc">The familiar legends.</span></button>
+          <button class="difficulty-card" data-difficulty="intermediate" type="button"><span class="difficulty-icon">◆◆</span><strong>INTERMEDIATE</strong><small>20 SECONDS / QUESTION</small><span class="difficulty-desc">For devoted fans.</span></button>
+          <button class="difficulty-card" data-difficulty="expert" type="button"><span class="difficulty-icon">◆◆◆</span><strong>EXPERT</strong><small>30 SECONDS / QUESTION</small><span class="difficulty-desc">Knowledge beyond the ordinary.</span></button>
+        </div>
+        <div class="setup-actions"><button class="text-button" id="setup-back" type="button">← BACK</button><button class="pixel-button primary-button" id="setup-start" type="button">START QUIZ ▶</button></div>
+        <p id="setup-error" class="error-message" role="alert"></p>
+      </div>
+    </section>
+
+    <section id="quiz-screen" class="screen quiz-screen">
+      <div class="quiz-progress-area">
+        <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="20" aria-valuenow="1"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="timer" id="timer" aria-live="off">00:15</span>
+      </div>
+      <div class="question-stage"><div class="question-tile" id="question-tile"><div class="tile-corner top-left"></div><div class="tile-corner top-right"></div><p class="question-label">YOUR CHALLENGE</p><h2 id="question-text">Question appears here</h2><div class="answer-area"><label class="visually-hidden" for="answer-input">Your answer</label><input id="answer-input" class="pixel-input answer-input" type="text" placeholder="TYPE YOUR ANSWER..." autocomplete="off" maxlength="120" /><button id="submit-answer" class="pixel-button submit-button" type="button">SUBMIT ↵</button></div><p id="feedback" class="feedback" aria-live="polite"></p></div></div>
+      <p class="quiz-footnote">NO HINTS. NO SECOND CHANCES. TRUST YOUR KNOWLEDGE.</p>
+    </section>
+
+    <section id="results-screen" class="screen results-screen">
+      <div class="results-backdrop" aria-hidden="true"><div class="result-mountains"></div></div>
+      <div class="results-panel">
+        <p class="eyebrow">THE TRIAL IS COMPLETE</p>
+        <h2 id="result-heading">YOUR FATE IS DECIDED</h2>
+        <p class="result-player" id="result-player">WARRIOR</p>
+        <div class="result-art" id="result-art" aria-label="Mjolnir result animation"><img class="result-bolt result-bolt-left" src="assets/images/lightning-small-1.png" alt="" /><img class="result-bolt result-bolt-right" src="assets/images/lightning-small-2.png" alt="" /><img class="result-bolt result-bolt-large" src="assets/images/lightning-large.png" alt="" /><img class="pixel-hammer-image" id="pixel-hammer" src="assets/images/mjolnir.png" alt="Mjölnir" /><div class="ground-line"></div></div>
+        <div class="score-grid"><div class="score-cell"><strong id="score-fraction">0 / 20</strong><span>CORRECT</span></div><div class="score-cell"><strong id="score-percent">0%</strong><span>ACCURACY</span></div></div>
+        <p class="result-message" id="result-message">Your journey is not over.</p>
+        <div class="results-actions"><button id="replay-button" class="pixel-button primary-button" type="button">TRY AGAIN ↻</button><button id="home-button" class="pixel-button secondary-button" type="button">RETURN HOME</button></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
